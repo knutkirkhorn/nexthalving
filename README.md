@@ -9,11 +9,11 @@ Visit [nexthalv.ing](https://nexthalv.ing) for a live version.
 ### Install
 
 ```sh
-npm install
+bun install
 ```
 
 ### Run
 
 ```sh
-npm run dev
+bun run dev
 ```
