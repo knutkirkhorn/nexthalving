@@ -5,7 +5,7 @@ import {Skeleton} from './ui/skeleton';
 function TimePartSkeleton({label}: {label: string}) {
 	return (
 		<div className="flex flex-col items-center">
-			<Skeleton className="w-[50px] h-[50px] rounded-md" />
+			<Skeleton className="h-[50px] w-[50px] rounded-md" />
 			<span className="text-sm font-medium tracking-wide sm:text-base">
 				{label}
 			</span>
