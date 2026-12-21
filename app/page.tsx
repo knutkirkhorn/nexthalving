@@ -1,6 +1,9 @@
-import React, {Suspense} from 'react';
+﻿import React, {Suspense} from 'react';
 
-import {HalvingCountdown} from '@/components/halving-countdown';
+import {
+	HalvingCountdown,
+	HalvingProgress,
+} from '@/components/halving-countdown';
 import {HalvingCountdownSkeleton} from '@/components/halving-countdown-skeleton';
 import Header from '@/components/header';
 
@@ -13,6 +16,7 @@ export default function Home() {
 			</p>
 			<Suspense fallback={<HalvingCountdownSkeleton />}>
 				<HalvingCountdown />
+				<HalvingProgress />
 			</Suspense>
 		</main>
 	);
