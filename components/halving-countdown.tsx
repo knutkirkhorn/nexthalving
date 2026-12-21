@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 
 // TODO: rename
 function TimePart({time, label}: {time: number; label: string}) {
@@ -43,12 +43,18 @@ export async function HalvingCountdown() {
 	const timeUntilHalving = calculateTimeUntilHalving(blockHeight.height);
 
 	return (
-		<div className="grid gap-2 text-4xl font-bold sm:grid-flow-col sm:gap-4">
+		<div className="grid gap-2 text-4xl font-bold sm:grid-cols-5 sm:gap-4">
 			<TimePart time={timeUntilHalving.years} label="years" />
 			<TimePart time={timeUntilHalving.days} label="days" />
 			<TimePart time={timeUntilHalving.hours} label="hours" />
 			<TimePart time={timeUntilHalving.minutes} label="minutes" />
 			<TimePart time={timeUntilHalving.seconds} label="seconds" />
+			<p className="text-muted-foreground col-span-full mt-2 text-center text-sm font-medium">
+				Current block{' '}
+				<span className="text-foreground tabular-nums">
+					{blockHeight.height.toLocaleString('en-US')}
+				</span>
+			</p>
 		</div>
 	);
 }
