@@ -33,13 +33,17 @@ function calculateTimeUntilHalving(currentBlockHeight: number) {
 	return {years, days, hours, minutes, seconds};
 }
 
-export async function HalvingCountdown() {
+async function getLatestBlock() {
 	const blockHeightResponse = await fetch(
 		'https://blockchain.info/latestblock',
 		// Cache the result for 10 minutes - since Bitcoin has a new block every 10 minutes
 		{next: {revalidate: averageBlockTime}},
 	);
-	const blockHeight = await blockHeightResponse.json();
+	return blockHeightResponse.json() as Promise<{height: number}>;
+}
+
+export async function HalvingCountdown() {
+	const blockHeight = await getLatestBlock();
 	const timeUntilHalving = calculateTimeUntilHalving(blockHeight.height);
 
 	return (
@@ -56,5 +60,26 @@ export async function HalvingCountdown() {
 				</span>
 			</p>
 		</div>
+	);
+}
+
+export async function HalvingProgress() {
+	const {height} = await getLatestBlock();
+	const completed = height % blocksBetweenHalvings;
+	const percentage =
+		Math.floor((completed * 1000) / blocksBetweenHalvings) / 10;
+
+	return (
+		<label className="mt-5 w-full max-w-sm text-sm">
+			<span className="flex justify-between gap-2">
+				<span className="text-muted-foreground">Halving progress</span>
+				<span className="font-medium tabular-nums">{percentage}%</span>
+			</span>
+			<progress
+				className="mt-2 block h-2 w-full overflow-hidden rounded-full accent-orange-500"
+				value={completed}
+				max={blocksBetweenHalvings}
+			/>
+		</label>
 	);
 }
