@@ -1,5 +1,7 @@
 import React from 'react';
 
+import {HalvingConfetti} from './halving-confetti';
+
 // TODO: rename
 function TimePart({time, label}: {time: number; label: string}) {
 	return (
@@ -45,6 +47,10 @@ export async function HalvingCountdown() {
 	return (
 		<div className="grid gap-2 text-4xl font-bold sm:grid-flow-col sm:gap-4">
 			<TimePart time={timeUntilHalving.years} label="years" />
+			<HalvingConfetti
+				height={blockHeight.height}
+				interval={blocksBetweenHalvings}
+			/>
 			<TimePart time={timeUntilHalving.days} label="days" />
 			<TimePart time={timeUntilHalving.hours} label="hours" />
 			<TimePart time={timeUntilHalving.minutes} label="minutes" />
