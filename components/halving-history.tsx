@@ -14,19 +14,21 @@ const dateFormat = new Intl.DateTimeFormat('en-US', {
 
 export function HalvingHistory() {
 	return (
-		<section className="mt-10 w-full max-w-md">
-			<h2 className="mb-3 text-center font-semibold">Previous halvings</h2>
+		<section className="mt-12 w-full max-w-lg sm:mt-16">
+			<h2 className="mb-4 text-center text-lg font-semibold">
+				Previous halvings
+			</h2>
 			<ul className="divide-y text-sm tabular-nums">
 				{halvings.map(({height, date, subsidy}) => (
 					<li
 						key={height}
-						className="flex flex-wrap items-center justify-between gap-1 py-3"
+						className="grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 py-4 min-[400px]:grid-cols-[1fr_auto_1fr]"
 					>
 						<time dateTime={date}>{dateFormat.format(new Date(date))}</time>
-						<span className="text-muted-foreground">
+						<span className="text-muted-foreground row-start-2 min-[400px]:row-auto">
 							Block {height.toLocaleString('en-US')}
 						</span>
-						<span className="font-medium">
+						<span className="col-start-2 row-span-2 row-start-1 text-right font-medium min-[400px]:col-auto min-[400px]:row-auto">
 							<span className="sr-only">New block subsidy </span>
 							{subsidy} BTC
 						</span>

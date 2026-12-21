@@ -3,9 +3,9 @@
 // TODO: rename
 function TimePart({time, label}: {time: number; label: string}) {
 	return (
-		<div className="flex flex-col items-center">
+		<div className="flex flex-col items-center gap-2">
 			<span>{time}</span>
-			<span className="text-sm font-medium tracking-wide sm:text-base">
+			<span className="text-muted-foreground text-[11px] font-medium min-[360px]:text-xs sm:text-base sm:tracking-wide">
 				{label}
 			</span>
 		</div>
@@ -47,13 +47,13 @@ export async function HalvingCountdown() {
 	const timeUntilHalving = calculateTimeUntilHalving(blockHeight.height);
 
 	return (
-		<div className="grid gap-2 text-4xl font-bold sm:grid-cols-5 sm:gap-4">
+		<div className="grid w-full max-w-lg grid-cols-5 gap-y-7 text-3xl font-bold tabular-nums sm:gap-y-8 sm:text-5xl">
 			<TimePart time={timeUntilHalving.years} label="years" />
 			<TimePart time={timeUntilHalving.days} label="days" />
 			<TimePart time={timeUntilHalving.hours} label="hours" />
 			<TimePart time={timeUntilHalving.minutes} label="minutes" />
 			<TimePart time={timeUntilHalving.seconds} label="seconds" />
-			<p className="text-muted-foreground col-span-full mt-2 text-center text-sm font-medium">
+			<p className="text-muted-foreground col-span-full text-center text-sm font-medium">
 				Current block{' '}
 				<span className="text-foreground tabular-nums">
 					{blockHeight.height.toLocaleString('en-US')}
@@ -70,13 +70,13 @@ export async function HalvingProgress() {
 		Math.floor((completed * 1000) / blocksBetweenHalvings) / 10;
 
 	return (
-		<label className="mt-5 w-full max-w-sm text-sm">
+		<label className="mt-7 w-full max-w-lg text-sm">
 			<span className="flex justify-between gap-2">
 				<span className="text-muted-foreground">Halving progress</span>
 				<span className="font-medium tabular-nums">{percentage}%</span>
 			</span>
 			<progress
-				className="mt-2 block h-2 w-full overflow-hidden rounded-full accent-orange-500"
+				className="mt-3 block h-2 w-full overflow-hidden rounded-full accent-orange-500"
 				value={completed}
 				max={blocksBetweenHalvings}
 			/>
