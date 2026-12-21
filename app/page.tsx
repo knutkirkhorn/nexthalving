@@ -5,6 +5,7 @@ import {
 	HalvingProgress,
 } from '@/components/halving-countdown';
 import {HalvingCountdownSkeleton} from '@/components/halving-countdown-skeleton';
+import {HalvingHistory} from '@/components/halving-history';
 import Header from '@/components/header';
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
 				<HalvingCountdown />
 				<HalvingProgress />
 			</Suspense>
+			<HalvingHistory />
 		</main>
 	);
 }
